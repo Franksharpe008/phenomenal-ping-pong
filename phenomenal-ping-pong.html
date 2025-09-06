@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phenomenal Ping-Pong Power-Up Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .game-container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(25, 25, 50, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            border: 2px solid #4cc9f0;
+        }
+        
+        .game-header {
+            background: linear-gradient(to right, #4361ee, #3a0ca3);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            color: #f8f9fa;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .stat-box {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4cc9f0;
+        }
+        
+        .stat-label {
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        .game-content {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .game-board {
+            flex: 3;
+            background: rgba(10, 15, 30, 0.7);
+            border-radius: 15px;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #4361ee;
+        }
+        
+        .power-ups-panel {
+            flex: 1;
+            background: rgba(10, 15, 30, 0.7);
+            border-radius: 15px;
+            padding: 15px;
+            border: 2px solid #f72585;
+        }
+        
+        .panel-title {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            text-shadow: 0 0 5px rgba(247, 37, 133, 0.7);
+        }
+        
+        .power-up {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 1px solid #7209b7;
+        }
+        
+        .power-up:hover {
+            transform: translateY(-5px);
+            background: rgba(114, 9, 183, 0.3);
+            box-shadow: 0 5px 15px rgba(114, 9, 183, 0.4);
+        }
+        
+        .power-up-icon {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .power-up-info {
+            flex: 1;
+        }
+        
+        .power-up-name {
+            color: #fff;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .power-up-desc {
+            color: #adb5bd;
+            font-size: 0.85rem;
+        }
+        
+        .upgrades-panel {
+            flex: 1;
+            background: rgba(10, 15, 30, 0.7);
+            border-radius: 15px;
+            padding: 15px;
+            border: 2px solid #4cc9f0;
+        }
+        
+        .upgrade {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 1px solid #4cc9f0;
+        }
+        
+        .upgrade:hover {
+            transform: translateY(-5px);
+            background: rgba(76, 201, 240, 0.2);
+            box-shadow: 0 5px 15px rgba(76, 201, 240, 0.3);
+        }
+        
+        .upgrade-icon {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .upgrade-info {
+            flex: 1;
+        }
+        
+        .upgrade-name {
+            color: #fff;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .upgrade-desc {
+            color: #adb5bd;
+            font-size: 0.85rem;
+        }
+        
+        .cost {
+            color: #f1c40f;
+            font-weight: bold;
+        }
+        
+        .game-footer {
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #f72585, #b5179e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.4);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(247, 37, 133, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .instructions {
+            color: #adb5bd;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .paddle {
+            position: absolute;
+            background: linear-gradient(to right, #4cc9f0, #4361ee);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(76, 201, 240, 0.7);
+        }
+        
+        .ball {
+            position: absolute;
+            background: linear-gradient(135deg, #f72585, #b5179e);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(247, 37, 133, 0.7);
+        }
+        
+        .power-up-item {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .effect {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            animation: explode 0.8s forwards;
+        }
+        
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            display: none;
+        }
+        
+        .game-over h2 {
+            color: #fff;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #f72585;
+        }
+        
+        .final-score {
+            color: #4cc9f0;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .game-content {
+                flex-direction: column;
+            }
+
+            .power-ups-panel,
+            .upgrades-panel {
+                flex: 1;
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+
+            .panel-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>PHENOMENAL PING-PONG</h1>
+            <div class="subtitle">Power-Ups & Upgrades Edition</div>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-value" id="score">0</div>
+                    <div class="stat-label">SCORE</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="level">1</div>
+                    <div class="stat-label">LEVEL</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="lives">3</div>
+                    <div class="stat-label">LIVES</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-content">
+            <div class="game-board" id="gameBoard">
+                <!-- Game elements will be created here -->
+                <div class="game-over" id="gameOver">
+                    <h2>GAME OVER</h2>
+                    <div class="final-score">Final Score: <span id="finalScore">0</span></div>
+                    <button class="btn" id="restartBtn">PLAY AGAIN</button>
+                </div>
+            </div>
+            
+            <div class="power-ups-panel">
+                <h3 class="panel-title">POWER-UPS</h3>
+                <div class="power-up">
+                    <div class="power-up-icon" style="background: linear-gradient(135deg, #ff9a00, #ff2d75);">🔥</div>
+                    <div class="power-up-info">
+                        <div class="power-up-name">FIRE BALL</div>
+                        <div class="power-up-desc">Ball burns through blocks for 10 seconds</div>
+                    </div>
+                </div>
+                <div class="power-up">
+                    <div class="power-up-icon" style="background: linear-gradient(135deg, #00c9ff, #92fe9d);">❄️</div>
+                    <div class="power-up-info">
+                        <div class="power-up-name">ICE PADDLE</div>
+                        <div class="power-up-desc">Paddle expands and slows ball for 15 seconds</div>
+                    </div>
+                </div>
+                <div class="power-up">
+                    <div class="power-up-icon" style="background: linear-gradient(135deg, #ff00cc, #333399);">⚡</div>
+                    <div class="power-up-info">
+                        <div class="power-up-name">LIGHTNING</div>
+                        <div class="power-up-desc">Ball moves at 2x speed for 8 seconds</div>
+                    </div>
+                </div>
+                <div class="power-up">
+                    <div class="power-up-icon" style="background: linear-gradient(135deg, #f7971e, #ffd200);">💣</div>
+                    <div class="power-up-info">
+                        <div class="power-up-name">BOMB</div>
+                        <div class="power-up-desc">Destroys 5 random blocks instantly</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="upgrades-panel">
+                <h3 class="panel-title">UPGRADES</h3>
+                <div class="upgrade" data-upgrade="paddleSize">
+                    <div class="upgrade-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">📏</div>
+                    <div class="upgrade-info">
+                        <div class="upgrade-name">PADDLE SIZE</div>
+                        <div class="upgrade-desc">Increase paddle width by 20% <span class="cost">500 pts</span></div>
+                    </div>
+                </div>
+                <div class="upgrade" data-upgrade="ballSpeed">
+                    <div class="upgrade-icon" style="background: linear-gradient(135deg, #fa709a, #fee140);">🚀</div>
+                    <div class="upgrade-info">
+                        <div class="upgrade-name">BALL SPEED</div>
+                        <div class="upgrade-desc">Increase ball speed by 15% <span class="cost">750 pts</span></div>
+                    </div>
+                </div>
+                <div class="upgrade" data-upgrade="extraLife">
+                    <div class="upgrade-icon" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">❤️</div>
+                    <div class="upgrade-info">
+                        <div class="upgrade-name">EXTRA LIFE</div>
+                        <div class="upgrade-desc">Gain an additional life <span class="cost">1000 pts</span></div>
+                    </div>
+                </div>
+                <div class="upgrade" data-upgrade="scoreMultiplier">
+                    <div class="upgrade-icon" style="background: linear-gradient(135deg, #ff9a9e, #fad0c4);">💎</div>
+                    <div class="upgrade-info">
+                        <div class="upgrade-name">SCORE MULTIPLIER</div>
+                        <div class="upgrade-desc">2x points for 30 seconds <span class="cost">1200 pts</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-footer">
+            <button class="btn" id="startBtn">START GAME</button>
+            <div class="instructions">
+                Use LEFT and RIGHT arrow keys to move the paddle. Collect power-ups to enhance your abilities!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Game elements
+            const gameBoard = document.getElementById('gameBoard');
+            const scoreElement = document.getElementById('score');
+            const levelElement = document.getElementById('level');
+            const livesElement = document.getElementById('lives');
+            const startBtn = document.getElementById('startBtn');
+            const restartBtn = document.getElementById('restartBtn');
+            const gameOverScreen = document.getElementById('gameOver');
+            const finalScoreElement = document.getElementById('finalScore');
+            
+            // Game state
+            let score = 0;
+            let level = 1;
+            let lives = 3;
+            let gameRunning = false;
+            let animationId;
+            let rightPressed = false;
+            let leftPressed = false;
+            let scoreMultiplier = 1;
+            
+            // Paddle properties
+            let paddle = {
+                width: 120,
+                height: 20,
+                x: 0,
+                y: 0,
+                speed: 8
+            };
+            
+            // Ball properties
+            let ball = {
+                x: 0,
+                y: 0,
+                radius: 12,
+                dx: 5,
+                dy: -5,
+                speed: 5
+            };
+            
+            // Power-ups
+            const powerUps = [
+                { id: 1, name: 'Fire Ball', effect: 'fire', color: '#ff2d75' },
+                { id: 2, name: 'Ice Paddle', effect: 'ice', color: '#00c9ff' },
+                { id: 3, name: 'Lightning', effect: 'lightning', color: '#ffcc00' },
+                { id: 4, name: 'Bomb', effect: 'bomb', color: '#ff6b35' }
+            ];
+            
+            // Active power-ups
+            let activePowerUps = [];
+            
+            // Initialize game
+            function initGame() {
+                // Reset game state
+                score = 0;
+                level = 1;
+                lives = 3;
+                updateStats();
+                
+                // Position paddle
+                paddle.x = gameBoard.offsetWidth / 2 - paddle.width / 2;
+                paddle.y = gameBoard.offsetHeight - 30;
+                
+                // Position ball
+                ball.x = gameBoard.offsetWidth / 2;
+                ball.y = paddle.y - ball.radius - 5;
+                ball.dx = 5;
+                ball.dy = -5;
+                
+                // Clear game board
+                const children = Array.from(gameBoard.children);
+                for (const child of children) {
+                    if (child !== gameOverScreen) {
+                        gameBoard.removeChild(child);
+                    }
+                }
+                
+                // Create paddle
+                const paddleElement = document.createElement('div');
+                paddleElement.className = 'paddle';
+                paddleElement.style.width = `${paddle.width}px`;
+                paddleElement.style.height = `${paddle.height}px`;
+                paddleElement.style.left = `${paddle.x}px`;
+                paddleElement.style.top = `${paddle.y}px`;
+                gameBoard.appendChild(paddleElement);
+                
+                // Create ball
+                const ballElement = document.createElement('div');
+                ballElement.className = 'ball';
+                ballElement.style.width = `${ball.radius * 2}px`;
+                ballElement.style.height = `${ball.radius * 2}px`;
+                ballElement.style.left = `${ball.x - ball.radius}px`;
+                ballElement.style.top = `${ball.y - ball.radius}px`;
+                gameBoard.appendChild(ballElement);
+                
+                // Create some power-ups
+                for (let i = 0; i < 5; i++) {
+                    createPowerUp();
+                }
+                
+                // Create some blocks
+                createBlocks();
+                
+                // Hide game over screen
+                gameOverScreen.style.display = 'none';
+            }
+            
+            // Create a power-up
+            function createPowerUp() {
+                const powerUp = document.createElement('div');
+                powerUp.className = 'power-up-item';
+                
+                // Random position
+                const x = Math.random() * (gameBoard.offsetWidth - 40);
+                const y = Math.random() * (gameBoard.offsetHeight / 2);
+                
+                powerUp.style.left = `${x}px`;
+                powerUp.style.top = `${y}px`;
+                powerUp.style.width = '40px';
+                powerUp.style.height = '40px';
+                
+                // Random power-up
+                const randomPowerUp = powerUps[Math.floor(Math.random() * powerUps.length)];
+                powerUp.dataset.type = randomPowerUp.effect;
+                powerUp.style.background = `radial-gradient(circle, ${randomPowerUp.color}, #000)`;
+                powerUp.innerHTML = getPowerUpSymbol(randomPowerUp.effect);
+                
+                gameBoard.appendChild(powerUp);
+            }
+            
+            // Get symbol for power-up
+            function getPowerUpSymbol(effect) {
+                switch(effect) {
+                    case 'fire': return '🔥';
+                    case 'ice': return '❄️';
+                    case 'lightning': return '⚡';
+                    case 'bomb': return '💣';
+                    default: return '⭐';
+                }
+            }
+            
+            // Create blocks
+            function createBlocks() {
+                const rows = 5;
+                const cols = 10;
+                const blockWidth = (gameBoard.offsetWidth - 40) / cols;
+                const blockHeight = 30;
+                const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#ff9f1c', '#6a0572'];
+                
+                for (let row = 0; row < rows; row++) {
+                    for (let col = 0; col < cols; col++) {
+                        const block = document.createElement('div');
+                        block.className = 'block';
+                        block.style.position = 'absolute';
+                        block.style.width = `${blockWidth}px`;
+                        block.style.height = `${blockHeight}px`;
+                        block.style.left = `${20 + col * blockWidth}px`;
+                        block.style.top = `${50 + row * blockHeight}px`;
+                        block.style.backgroundColor = colors[row % colors.length];
+                        block.style.borderRadius = '5px';
+                        block.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.3)';
+                        block.dataset.row = row;
+                        block.dataset.col = col;
+                        gameBoard.appendChild(block);
+                    }
+                }
+            }
+            
+            // Update game stats display
+            function updateStats() {
+                scoreElement.textContent = score;
+                levelElement.textContent = level;
+                livesElement.textContent = lives;
+            }
+            
+            function playSound(id) {
+                const sound = document.getElementById(id);
+                if (sound) {
+                    sound.currentTime = 0;
+                    sound.play();
+                }
+            }
+
+            // Move paddle
+            function movePaddle() {
+                if (rightPressed && paddle.x < gameBoard.offsetWidth - paddle.width) {
+                    paddle.x += paddle.speed;
+                } else if (leftPressed && paddle.x > 0) {
+                    paddle.x -= paddle.speed;
+                }
+
+                // Update paddle position
+                const paddleElement = document.querySelector('.paddle');
+                if (paddleElement) {
+                    paddleElement.style.left = `${paddle.x}px`;
+                }
+            }
+            
+            // Move ball
+            function moveBall() {
+                if (!gameRunning) return;
+                
+                // Update ball position
+                ball.x += ball.dx;
+                ball.y += ball.dy;
+                
+                // Wall collision (left/right)
+                if (ball.x + ball.radius > gameBoard.offsetWidth || ball.x - ball.radius < 0) {
+                    ball.dx = -ball.dx;
+                    createParticles(ball.x, ball.y, '#4cc9f0');
+                    playSound('bounceSound');
+                }
+                
+                // Wall collision (top)
+                if (ball.y - ball.radius < 0) {
+                    ball.dy = -ball.dy;
+                    createParticles(ball.x, ball.y, '#f72585');
+                    playSound('bounceSound');
+                }
+                
+                // Paddle collision
+                if (
+                    ball.y + ball.radius > paddle.y &&
+                    ball.x > paddle.x &&
+                    ball.x < paddle.x + paddle.width
+                ) {
+                    // Calculate bounce angle based on where ball hits paddle
+                    const hitPosition = (ball.x - (paddle.x + paddle.width / 2)) / (paddle.width / 2);
+                    const angle = hitPosition * (Math.PI / 3);
+                    ball.dx = ball.speed * Math.sin(angle);
+                    ball.dy = -ball.speed * Math.cos(angle);
+                    
+                    createParticles(ball.x, ball.y, '#4361ee');
+                    playSound('bounceSound');
+                }
+                
+                // Bottom wall (lose life)
+                if (ball.y + ball.radius > gameBoard.offsetHeight) {
+                    lives--;
+                    updateStats();
+                    
+                    if (lives <= 0) {
+                        gameOver();
+                    } else {
+                        resetBall();
+                    }
+                }
+                
+                // Update ball position
+                const ballElement = document.querySelector('.ball');
+                if (ballElement) {
+                    ballElement.style.left = `${ball.x - ball.radius}px`;
+                    ballElement.style.top = `${ball.y - ball.radius}px`;
+                }
+                
+                // Check block collisions
+                checkBlockCollisions();
+                
+                // Check power-up collisions
+                checkPowerUpCollisions();
+            }
+            
+            // Check block collisions
+            function checkBlockCollisions() {
+                const ballRect = {
+                    left: ball.x - ball.radius,
+                    right: ball.x + ball.radius,
+                    top: ball.y - ball.radius,
+                    bottom: ball.y + ball.radius
+                };
+
+                const blocks = document.querySelectorAll('.block');
+                const blocksArray = Array.from(blocks);
+
+                const relevantBlocks = blocksArray.filter(block => {
+                    const blockRect = {
+                        left: parseInt(block.style.left),
+                        right: parseInt(block.style.left) + parseInt(block.style.width),
+                        top: parseInt(block.style.top),
+                        bottom: parseInt(block.style.top) + parseInt(block.style.height)
+                    };
+                    return (
+                        ballRect.left < blockRect.right &&
+                        ballRect.right > blockRect.left &&
+                        ballRect.top < blockRect.bottom &&
+                        ballRect.bottom > blockRect.top
+                    );
+                });
+
+                relevantBlocks.forEach(block => {
+                    // Remove block
+                    block.remove();
+                    playSound('breakSound');
+
+                    // Increase score
+                    score += 100 * scoreMultiplier;
+                    updateStats();
+
+                    // Create explosion effect
+                    const blockRect = {
+                        left: parseInt(block.style.left),
+                        right: parseInt(block.style.left) + parseInt(block.style.width),
+                        top: parseInt(block.style.top),
+                        bottom: parseInt(block.style.top) + parseInt(block.style.height)
+                    };
+                    createExplosion(blockRect.left + (blockRect.right - blockRect.left) / 2, blockRect.top + (blockRect.bottom - blockRect.top) / 2, block.style.backgroundColor);
+
+                    // Reverse ball direction
+                    ball.dy = -ball.dy;
+
+                    // Check if all blocks are destroyed
+                    if (document.querySelectorAll('.block').length === 0) {
+                        levelUp();
+                    }
+                });
+            }
+            
+            // Check power-up collisions
+            function checkPowerUpCollisions() {
+                const ballRect = {
+                    left: ball.x - ball.radius,
+                    right: ball.x + ball.radius,
+                    top: ball.y - ball.radius,
+                    bottom: ball.y + ball.radius
+                };
+
+                const powerUpItems = document.querySelectorAll('.power-up-item');
+
+                powerUpItems.forEach(powerUp => {
+                    const rect = powerUp.getBoundingClientRect();
+                    const boardRect = gameBoard.getBoundingClientRect();
+
+                    const powerUpRect = {
+                        left: rect.left - boardRect.left,
+                        right: rect.right - boardRect.left,
+                        top: rect.top - boardRect.top,
+                        bottom: rect.bottom - boardRect.top
+                    };
+
+                    if (
+                        ballRect.left < powerUpRect.right &&
+                        ballRect.right > powerUpRect.left &&
+                        ballRect.top < powerUpRect.bottom &&
+                        ballRect.bottom > powerUpRect.top
+                    ) {
+                        // Collect power-up
+                        const type = powerUp.dataset.type;
+                        activatePowerUp(type);
+                        playSound('powerupSound');
+
+                        // Remove power-up
+                        powerUp.remove();
+
+                        // Create new power-up
+                        setTimeout(createPowerUp, 3000);
+                    }
+                });
+            }
+            
+            // Activate power-up
+            function activatePowerUp(type) {
+                const powerUpData = {
+                    fire: { duration: 10000, activate: () => {
+                        const ballElement = document.querySelector('.ball');
+                        if (ballElement) {
+                            ballElement.style.background = 'radial-gradient(circle, #ff2d75, #ff9a00)';
+                            ballElement.style.boxShadow = '0 0 20px #ff2d75';
+                        }
+                    }, deactivate: () => {
+                        const ballElement = document.querySelector('.ball');
+                        if (ballElement) {
+                            ballElement.style.background = 'linear-gradient(135deg, #f72585, #b5179e)';
+                            ballElement.style.boxShadow = '0 0 15px rgba(247, 37, 133, 0.7)';
+                        }
+                    } },
+                    ice: { duration: 15000, activate: () => {
+                        const paddleElement = document.querySelector('.paddle');
+                        if (paddleElement) {
+                            paddleElement.style.width = `${paddle.width * 1.5}px`;
+                            paddleElement.style.background = 'linear-gradient(to right, #00c9ff, #92fe9d)';
+                            paddleElement.style.boxShadow = '0 0 20px #00c9ff';
+                        }
+                    }, deactivate: () => {
+                        const paddleElement = document.querySelector('.paddle');
+                        if (paddleElement) {
+                            paddleElement.style.width = `${paddle.width}px`;
+                            paddleElement.style.background = 'linear-gradient(to right, #4cc9f0, #4361ee)';
+                            paddleElement.style.boxShadow = '0 0 15px rgba(76, 201, 240, 0.7)';
+                        }
+                    } },
+                    lightning: { duration: 8000, activate: () => {
+                        ball.speed *= 2;
+                        ball.dx *= 2;
+                        ball.dy *= 2;
+                    }, deactivate: () => {
+                        ball.speed /= 2;
+                        ball.dx /= 2;
+                        ball.dy /= 2;
+                    } },
+                    bomb: { duration: 0, activate: () => {
+                        const blocks = Array.from(document.querySelectorAll('.block'));
+                        const blocksToDestroy = Math.min(5, blocks.length);
+
+                        for (let i = 0; i < blocksToDestroy; i++) {
+                            const randomIndex = Math.floor(Math.random() * blocks.length);
+                            const block = blocks.splice(randomIndex, 1)[0];
+
+                            if (block) {
+                                const rect = block.getBoundingClientRect();
+                                const boardRect = gameBoard.getBoundingClientRect();
+
+                                const x = rect.left - boardRect.left + rect.width/2;
+                                const y = rect.top - boardRect.top + rect.height/2;
+
+                                createExplosion(x, y, block.style.backgroundColor);
+                                block.remove();
+                                score += 100 * scoreMultiplier;
+                            }
+                        }
+
+                        updateStats();
+                    }, deactivate: () => {} }
+                };
+
+                const powerUp = powerUpData[type];
+                if (!powerUp) return;
+
+                powerUp.activate();
+
+                if (powerUp.duration > 0) {
+                    activePowerUps.push({ type: type, deactivate: powerUp.deactivate, expiration: Date.now() + powerUp.duration });
+                }
+            }
+            
+            // Create explosion effect
+            function createExplosion(x, y, color) {
+                const explosion = document.createElement('div');
+                explosion.className = 'effect';
+                explosion.style.left = `${x}px`;
+                explosion.style.top = `${y}px`;
+                explosion.style.background = `radial-gradient(circle, ${color}, transparent)`;
+                gameBoard.appendChild(explosion);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    explosion.remove();
+                }, 800);
+            }
+            
+            // Create particles
+            function createParticles(x, y, color) {
+                const particles = [];
+                for (let i = 0; i < 15; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    particle.style.width = '8px';
+                    particle.style.height = '8px';
+                    particle.style.background = color;
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 3 + 2;
+                    const vx = Math.cos(angle) * speed;
+                    const vy = Math.sin(angle) * speed;
+
+                    gameBoard.appendChild(particle);
+
+                    particles.push({
+                        element: particle,
+                        x: x,
+                        y: y,
+                        vx: vx,
+                        vy: vy,
+                        opacity: 1
+                    });
+                }
+
+                function animateParticles() {
+                    particles.forEach((p, index) => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.opacity -= 0.03;
+
+                        p.element.style.left = `${p.x}px`;
+                        p.element.style.top = `${p.y}px`;
+                        p.element.style.opacity = p.opacity;
+
+                        if (p.opacity <= 0) {
+                            p.element.remove();
+                            particles.splice(index, 1);
+                        }
+                    });
+
+                    if (particles.length > 0) {
+                        requestAnimationFrame(animateParticles);
+                    }
+                }
+
+                animateParticles();
+            }
+            
+            // Reset ball position
+            function resetBall() {
+                ball.x = gameBoard.offsetWidth / 2;
+                ball.y = paddle.y - ball.radius - 5;
+                ball.dx = 5 * (Math.random() > 0.5 ? 1 : -1);
+                ball.dy = -5;
+                
+                const ballElement = document.querySelector('.ball');
+                if (ballElement) {
+                    ballElement.style.left = `${ball.x - ball.radius}px`;
+                    ballElement.style.top = `${ball.y - ball.radius}px`;
+                }
+            }
+            
+            // Level up
+            function levelUp() {
+                level++;
+                updateStats();
+                
+                // Create new blocks
+                createBlocks();
+                
+                // Reset ball
+                resetBall();
+                
+                // Create more power-ups
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(createPowerUp, i * 1000);
+                }
+            }
+            
+            // Game over
+            function gameOver() {
+                gameRunning = false;
+                cancelAnimationFrame(animationId);
+                playSound('gameOverSound');
+                
+                finalScoreElement.textContent = score;
+                gameOverScreen.style.display = 'flex';
+            }
+            
+            function updatePowerUps() {
+                const now = Date.now();
+                activePowerUps = activePowerUps.filter(p => {
+                    if (now >= p.expiration) {
+                        p.deactivate();
+                        return false;
+                    }
+                    return true;
+                });
+            }
+
+            // Game loop
+            function gameLoop() {
+                if (!gameRunning) return;
+
+                updatePowerUps();
+                movePaddle();
+                moveBall();
+                animationId = requestAnimationFrame(gameLoop);
+            }
+            
+            // Event listeners
+            startBtn.addEventListener('click', () => {
+                if (!gameRunning) {
+                    initGame();
+                    gameRunning = true;
+                    gameLoop();
+                    document.getElementById('backgroundMusic').play();
+                }
+            });
+            
+            restartBtn.addEventListener('click', () => {
+                initGame();
+                gameRunning = true;
+                gameLoop();
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    rightPressed = true;
+                } else if (e.key === 'ArrowLeft') {
+                    leftPressed = true;
+                }
+            });
+
+            document.addEventListener('keyup', (e) => {
+                if (e.key === 'ArrowRight') {
+                    rightPressed = false;
+                } else if (e.key === 'ArrowLeft') {
+                    leftPressed = false;
+                }
+            });
+            
+            // Initialize game on load
+            initGame();
+
+            // Upgrades
+            const upgrades = {
+                paddleSize: { cost: 500, apply: () => { paddle.width *= 1.2; } },
+                ballSpeed: { cost: 750, apply: () => { ball.speed *= 1.15; } },
+                extraLife: { cost: 1000, apply: () => { lives++; updateStats(); } },
+                scoreMultiplier: { cost: 1200, apply: () => { 
+                    scoreMultiplier = 2;
+                    setTimeout(() => {
+                        scoreMultiplier = 1;
+                    }, 30000);
+                } }
+            };
+
+            const upgradeButtons = document.querySelectorAll('.upgrade');
+            upgradeButtons.forEach(button => {
+                const upgradeType = button.dataset.upgrade;
+                button.addEventListener('click', () => {
+                    const upgrade = upgrades[upgradeType];
+                    if (score >= upgrade.cost) {
+                        score -= upgrade.cost;
+                        upgrade.apply();
+                        updateStats();
+                    }
+                });
+            });
+        });
+    </script>
+    <audio id="bounceSound" src="https://assets.mixkit.co/sfx/preview/mixkit-video-game-bounce-2043.mp3"></audio>
+    <audio id="powerupSound" src="https://assets.mixkit.co/sfx/preview/mixkit-video-game-power-up-3164.mp3"></audio>
+    <audio id="breakSound" src="https://assets.mixkit.co/sfx/preview/mixkit-video-game-hit-2009.mp3"></audio>
+    <audio id="gameOverSound" src="https://assets.mixkit.co/sfx/preview/mixkit-player-losing-or-failing-2042.mp3"></audio>
+    <audio id="backgroundMusic" src="https://www.bensound.com/bensound-music/bensound-evolution.mp3" loop></audio>
+</body>
+</html>
